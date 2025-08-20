@@ -16,11 +16,12 @@ class Card:
         return f"{self.rank}{suit_symbol}"
 
     def __eq__(self, card_2):
-        if (self.get_value() == card_2.get_value()) and (self.suit == card_2.suit):
+        if (self.value == card_2.value) and (self.suit == card_2.suit):
             return True
         return False
 
-    def get_value(self):
+    @property
+    def value(self):
         """Get a numerical value for the card."""
         return card_data.ranks_values[self.rank]
 
