@@ -1,0 +1,83 @@
+"""Simulate poker hands."""
+
+import random
+
+import card_data
+
+
+class Card:
+    
+    def __init__(self, rank, suit):
+        self.rank = rank
+        self.suit = suit
+
+    def __repr__(self):
+        suit_symbol = card_data.suit_names_symbols[self.suit]
+        return f"{self.rank}{suit_symbol}"
+
+    def __eq__(self, card_2):
+        if (self.get_value() == card_2.get_value()) and (self.suit == card_2.suit):
+            return True
+        return False
+
+    def get_value(self):
+        """Get a numerical value for the card."""
+        return card_data.ranks_values[self.rank]
+
+
+class Hand:
+
+    def __init__(self, cards=None):
+        if not cards:
+            self.cards = []
+        else:
+            self.cards = cards
+
+    def show(self):
+        hand_string = " ".join([str(card) for card in self.cards])
+        print(hand_string)
+
+
+
+class Deck:
+    """Top is end of list, bottom is start of list.
+
+    This means drawing a card, most common operation, is efficient.
+    """
+
+    def __init__(self):
+        self.cards = []
+        self.get_fresh_deck()
+
+    def shuffle(self):
+        random.shuffle(self.cards)
+
+    def draw(self, num_cards=1):
+        """Draw card/s from top of deck.
+
+        Returns a single card, or a list of cards."""
+        if num_cards == 1:
+            return self.cards.pop()
+
+        return [self.cards.pop() for _ in range(num_cards)]
+
+    def deal(self, num_hands=2, num_cards=5):
+        # Build empty hands, then add cards to each, one at a time.
+        hands = [Hand() for _ in range(num_hands)]
+
+        for _ in range(num_cards):
+            for hand in hands:
+                hand.cards.append(self.draw())
+
+        return hands
+
+
+    def get_fresh_deck(self):
+        """Build a standard, unshuffled deck."""
+        ranks = card_data.ranks_values.keys()
+        suits = card_data.suit_names_symbols.keys()
+
+        for rank in ranks:
+            for suit in suits:
+                card = Card(rank, suit)
+                self.cards.append(card)
