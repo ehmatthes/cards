@@ -7,20 +7,20 @@ deck = Deck()
 deck_string = " ".join([str(card) for card in deck.cards])
 print(deck_string)
 
-# # Hands from fresh deck.
-# deck = Deck()
-# hands = deck.deal()
+# Hands from fresh deck.
+deck = Deck()
+hands = deck.deal()
 
-# for hand in hands:
-#     hand.show()
+for hand in hands:
+    hand.show()
 
 
-# print("---")
+print("---")
 
-# # Hands from shuffled deck.
-# deck = Deck()
-# deck.shuffle()
-# hands = deck.deal()
+# Hands from shuffled deck.
+deck = Deck()
+deck.shuffle()
+hands = deck.deal()
 
-# for hand in hands:
-#     hand.show()
+for hand in hands:
+    hand.show()
