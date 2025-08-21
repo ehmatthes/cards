@@ -61,3 +61,13 @@ def test_comparisons():
     # LT
     assert seven_clubs < ace_diamonds
     assert not ace_diamonds < seven_clubs
+
+def test_same_suit_comparison():
+    """Test same_suit() method."""
+    # two cards, three cards, list of cards.
+    ace_diamonds = Card(rank="A", suit="diamonds")
+    two_diamonds = Card(rank="2", suit="diamonds")
+    three_diamonds = Card(rank="3", suit="diamonds")
+    four_clubs = Card(rank="7", suit="clubs")
+
+    assert ace_diamonds.same_suit(two_diamonds)
