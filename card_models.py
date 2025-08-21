@@ -41,7 +41,7 @@ def same_suit(*cards):
     # Support passing an arbitrary number of cards, or a single sequence of cards.
     if len(cards) == 1:
         cards = cards[0]
-        
+
     suits = [c.suit for c in cards]
     return len(set(suits)) == 1
 
@@ -68,7 +68,7 @@ class Deck:
 
     def __init__(self):
         self.cards = []
-        self.get_fresh_deck()
+        self.reset_deck()
 
     def shuffle(self):
         random.shuffle(self.cards)
@@ -93,7 +93,7 @@ class Deck:
         return hands
 
 
-    def get_fresh_deck(self):
+    def reset_deck(self):
         """Build a standard, unshuffled deck."""
         ranks = card_data.ranks_values.keys()
         suits = card_data.suit_names_symbols.keys()
