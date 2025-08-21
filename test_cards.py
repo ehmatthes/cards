@@ -14,7 +14,10 @@ def test_starting_deck():
     assert deck.cards[-1].suit == "clubs"
 
     # Check all cards unique.
-    assert len(set(deck.cards)) == 52
+    # Can't use set without defining __hash__(), which I don't want to do.
+    # Keep it simple, and not sure what mixing decks would look like.
+    ranks_suits = [c.rank + c.suit for c in deck.cards]
+    assert len(set(ranks_suits)) == 52
 
 def test_shuffle():
     """Note: this will sometimes fail, without a random seed."""
@@ -40,3 +43,21 @@ def test_draw():
     card = deck.draw()
     assert card.rank == "A"
     assert card.suit == "diamonds"
+
+def test_comparisons():
+    """Test equality, gt, and lt comparisons."""
+    ace_diamonds = Card(rank="A", suit="diamonds")
+    ace_spades = Card(rank="A", suit="spades")
+    seven_clubs = Card(rank="7", suit="clubs")
+
+    # Equality
+    assert ace_diamonds == ace_spades
+    assert ace_diamonds != seven_clubs
+
+    # GT
+    assert ace_diamonds > seven_clubs
+    assert not seven_clubs > ace_diamonds
+
+    # LT
+    assert seven_clubs < ace_diamonds
+    assert not ace_diamonds < seven_clubs
