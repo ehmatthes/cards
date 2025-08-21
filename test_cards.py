@@ -1,4 +1,5 @@
 from card_models import Card, Deck
+import card_models as cm
 
 
 def test_starting_deck():
@@ -70,4 +71,11 @@ def test_same_suit_comparison():
     three_diamonds = Card(rank="3", suit="diamonds")
     four_clubs = Card(rank="7", suit="clubs")
 
-    assert Card.same_suit(ace_diamonds, two_diamonds)
+    # Check with individual cards.
+    assert cm.same_suit(ace_diamonds, two_diamonds)
+    assert cm.same_suit(ace_diamonds, two_diamonds, three_diamonds)
+    assert not cm.same_suit(ace_diamonds, four_clubs)
+
+    # Check with sequence of cards.
+    assert cm.same_suit([ace_diamonds, two_diamonds, three_diamonds])
+    assert not cm.same_suit([ace_diamonds, two_diamonds, four_clubs])

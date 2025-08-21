@@ -27,16 +27,23 @@ class Card:
         """A card is lesser if its value is lesser."""
         return self.value < card_2.value
 
-    def same_suit(self, *cards):
-        suits = [c.suit for c in cards]
-        suits.append(self.suit)
-
-        return len(set(suits)) == 1
-
     @property
     def value(self):
         """Get a numerical value for the card."""
         return card_data.ranks_values[self.rank]
+
+def same_suit(*cards):
+    """Check if all cards have the same suit.
+
+    This handles an arbitrary number of cards, rather than comparing against
+    one card.
+    """
+    # Support passing an arbitrary number of cards, or a single sequence of cards.
+    if len(cards) == 1:
+        cards = cards[0]
+        
+    suits = [c.suit for c in cards]
+    return len(set(suits)) == 1
 
 
 class Hand:
