@@ -15,6 +15,24 @@ class Card:
         suit_symbol = card_data.suit_names_symbols[self.suit]
         return f"{self.rank}{suit_symbol}"
 
+    def __eq__(self, card_2):
+        """Two cards are equal if their ranks match."""
+        return self.rank == card_2.rank
+
+    def __gt__(self, card_2):
+        """A card is greater if its value is higher."""
+        return self.value > card_2.value
+
+    def __lt__(self, card_2):
+        """A card is lesser if its value is lesser."""
+        return self.value < card_2.value
+
+    def same_suit(self, *cards):
+        suits = [c.suit for c in cards]
+        suits.append(self.suit)
+
+        return len(set(suits)) == 1
+
     @property
     def value(self):
         """Get a numerical value for the card."""
