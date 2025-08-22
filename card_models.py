@@ -58,6 +58,10 @@ class Hand:
         hand_string = " ".join([str(card) for card in self.cards])
         print(hand_string)
 
+    def organize(self):
+        """Put cards in a more usable order."""
+        self.cards.sort(key=lambda c: (c.value, c.suit))
+
 
 
 class Deck:

@@ -22,3 +22,11 @@ hands = deck.deal()
 
 for hand in hands:
     hand.show()
+
+print("\nHands, after calling .organize():")
+for hand in hands:
+    hand.organize()
+
+for hand in hands:
+    hand.show()
+    
