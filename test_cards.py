@@ -1,4 +1,4 @@
-from card_models import Card, Deck
+from card_models import Card, Hand, Deck
 import card_models as cm
 
 
@@ -54,11 +54,22 @@ def test_same_suit_comparison():
 
 # --- Hand tests ---
 
-# def test_organize_hand():
-#     hand = Hand(
-#         Card("9", "hearts"),
+def test_organize_hand():
+    hand = Hand([
+        Card(9, "hearts"),
+        Card(3, "clubs"),
+        Card(9, "spades"),
+        Card("K", "diamonds"),
+        Card(7, "spades"),
+        ])
 
-#         )
+    hand.organize()
+
+    assert hand.cards[0].rank == "3" and hand.cards[0].suit == "clubs"
+    assert hand.cards[1].rank == "7" and hand.cards[1].suit == "spades"
+    assert hand.cards[2].rank == "9" and hand.cards[2].suit == "hearts"
+    assert hand.cards[3].rank == "9" and hand.cards[3].suit == "spades"
+    assert hand.cards[4].rank == "K" and hand.cards[4].suit == "diamonds"
 
 
 # --- Deck tests ---
