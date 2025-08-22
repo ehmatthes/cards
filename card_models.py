@@ -83,12 +83,16 @@ class Deck:
         return [self.cards.pop() for _ in range(num_cards)]
 
     def deal(self, num_hands=2, num_cards=5):
+        """Return a single Hand, or list of Hand."""
         # Build empty hands, then add cards to each, one at a time.
         hands = [Hand() for _ in range(num_hands)]
 
         for _ in range(num_cards):
             for hand in hands:
                 hand.cards.append(self.draw())
+
+        if len(hands) == 1:
+            return hands[0]
 
         return hands
 

@@ -93,3 +93,30 @@ def test_draw_multiple():
     assert len(cards) == 5
     assert len(deck.cards) == 47
 
+def test_deal():
+    """Test dealing two hands of three cards each."""
+    deck = Deck()
+    hand_1, hand_2 = deck.deal(num_hands=2, num_cards=3)
+
+    # Check hand and deck lengths.
+    assert len(hand_1.cards) == len(hand_2.cards) == 3
+    assert len(deck.cards) == 46
+
+    # Check hand_1 contents.
+    assert hand_1.cards[0].rank == "A" and hand_1.cards[0].suit == "clubs"
+    assert hand_1.cards[1].rank == "A" and hand_1.cards[1].suit == "hearts"
+    assert hand_1.cards[2].rank == "K" and hand_1.cards[2].suit == "clubs"
+
+def test_deal_single_hand():
+    """Test dealing a single hand of three cards."""
+    deck = Deck()
+    hand = deck.deal(num_hands=1, num_cards=3)
+
+    # Check hand and deck lengths.
+    assert len(hand.cards) == 3
+    assert len(deck.cards) == 49
+
+    # Check hand contents.
+    assert hand.cards[0].rank == "A" and hand.cards[0].suit == "clubs"
+    assert hand.cards[1].rank == "A" and hand.cards[1].suit == "diamonds"
+    assert hand.cards[2].rank == "A" and hand.cards[2].suit == "hearts"
