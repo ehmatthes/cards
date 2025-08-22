@@ -50,6 +50,7 @@ def test_draw_multiple():
     deck = Deck()
     cards = deck.draw(5)
 
+    assert len(cards) == 5
     assert len(deck.cards) == 47
 
 def test_comparisons():
