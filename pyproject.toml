@@ -3,7 +3,7 @@ name = "cards"
 version = "2025.8.22"
 requires-python = ">= 3.9"
 authors = [
-    {name = "Eric Matthes", email=""},
+    {name = "Eric Matthes", email="ehmatthes@gmail.com"},
 ]
 description = "A model of playing cards, mostly for teaching purposes."
 
@@ -12,3 +12,12 @@ description = "A model of playing cards, mostly for teaching purposes."
 
 [project.optional-dependencies]
 dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+# I want to keep the flat directory structure for now.
+where = [
+    "card_models.py",
+    "card_data.py",
+    "manual_tests.py",
+    "test_cards.py",
+]
