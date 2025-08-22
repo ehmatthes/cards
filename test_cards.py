@@ -45,6 +45,13 @@ def test_draw():
     assert card.rank == "A"
     assert card.suit == "diamonds"
 
+def test_draw_multiple():
+    """Draw multiple cards at once."""
+    deck = Deck()
+    cards = deck.draw(5)
+
+    assert len(deck.cards) == 47
+
 def test_comparisons():
     """Test equality, gt, and lt comparisons."""
     ace_diamonds = Card(rank="A", suit="diamonds")
