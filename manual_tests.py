@@ -29,4 +29,3 @@ for hand in hands:
 
 for hand in hands:
     hand.show()
-    

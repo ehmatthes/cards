@@ -8,7 +8,8 @@ import card_data
 class Card:
     
     def __init__(self, rank, suit):
-        self.rank = rank
+        # Cast to string, so integers can be used to create numerical cards.
+        self.rank = str(rank)
         self.suit = suit
 
     def __repr__(self):
