@@ -61,9 +61,9 @@ class Hand:
 
 
 class Deck:
-    """Top is end of list, bottom is start of list.
+    """Bottom of the deck is the start of the list, top of the deck is the end
 
-    This means drawing a card, most common operation, is efficient.
+    This makes drawing a card efficient.
     """
 
     def __init__(self):
@@ -76,7 +76,7 @@ class Deck:
     def draw(self, num_cards=1):
         """Draw card/s from top of deck.
 
-        Returns a single card, or a list of cards."""
+        Return a single card, or a list of cards."""
         if num_cards == 1:
             return self.cards.pop()
 
