@@ -1,0 +1,14 @@
+[project]
+name = "cards"
+version = "2025.8.22"
+requires-python = ">= 3.9"
+authors = [
+    {name = "Eric Matthes", email=""},
+]
+description = "A model of playing cards, mostly for teaching purposes."
+
+[project.urls]
+"GitHub" = "https://github.com/ehmatthes/cards"
+
+[project.optional-dependencies]
+dev = ["pytest"]
